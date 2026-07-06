@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nandini kansal · agentic systems engineer</title>
+<meta name="description" content="Nandini Kansal builds agents that do real work, and show their work.">
+<meta property="og:title" content="nandini kansal · agentic systems engineer">
+<meta property="og:description" content="Founding CTO of Overcast. Builder of Soma. Agents you can watch work, with live demos on the page.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Nandinikansal4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23E8A265' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23C97B8E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07060B; --ink:#F2EEE7; --mute:#B6ADBE; --dim:#7C7488;
+  --ember:#E8A265; --rose:#C97B8E; --violet:#8B7BD8; --live:#7BC9A8;
+  --hair:rgba(239,234,226,.08);
+  --serif:'Instrument Serif',serif; --sans:'DM Sans',sans-serif; --mono:'Space Mono',monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:rgba(232,162,101,.35)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.68;font-size:17px;overflow-x:hidden}
+a{color:var(--ember);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 26px;position:relative;z-index:2}
+.label{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+button{font-family:var(--mono);cursor:pointer}
+
+/* ---- the cosmos ---- */
+#cosmos{position:fixed;inset:0;z-index:0;pointer-events:none}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 120% 90% at 50% 45%,transparent 40%,rgba(7,6,11,.85) 100%)}
+.grain{position:fixed;inset:-100px;pointer-events:none;z-index:90;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--ember),var(--rose),var(--violet));z-index:100}
+
+/* ---- shape HUD (right rail) ---- */
+#hud{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:18px}
+#hud a{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+#hud .dot{width:6px;height:6px;border-radius:50%;background:var(--dim);transition:all .5s var(--ease)}
+#hud .nm{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:transparent;transition:color .4s var(--ease)}
+#hud a:hover{text-decoration:none}
+#hud a:hover .nm{color:var(--mute)}
+#hud a.on .dot{background:var(--ember);box-shadow:0 0 12px rgba(232,162,101,.9);transform:scale(1.5)}
+#hud a.on .nm{color:var(--ember)}
+
+/* ---- nav ---- */
+nav{position:fixed;top:0;left:0;right:0;z-index:60;backdrop-filter:blur(16px);background:rgba(7,6,11,.55);border-bottom:1px solid var(--hair)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{font-family:var(--mono);font-size:13px;color:var(--ink);letter-spacing:.06em}
+.brand:hover{text-decoration:none;color:var(--ember)}
+nav ul{display:flex;gap:26px;list-style:none}
+nav ul a{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+nav ul a:hover{color:var(--ink);text-decoration:none}
+
+/* ---- hero ---- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 0 60px}
+.hero-inner{max-width:880px;margin:0 auto}
+.hero .status{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:36px}
+.pip{width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 10px rgba(123,201,168,.8);flex:none}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,8vw,100px);line-height:.98;letter-spacing:-.015em;text-shadow:0 4px 40px rgba(7,6,11,.8)}
+h1 .ln{display:block;overflow:hidden}
+h1 .ln span{display:inline-block;transform:translateY(112%);transition:transform 1.2s var(--ease)}
+h1 em{font-style:italic;background:linear-gradient(100deg,var(--ember),var(--rose) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.loaded h1 .ln span{transform:translateY(0)}
+.loaded .rv0{transition-delay:.08s}.loaded .rv1{transition-delay:.2s}.loaded .rv2{transition-delay:.32s}
+.hero .sub,.hero .hero-links,.hero .status{opacity:0;transform:translateY(14px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.loaded .hero .status{opacity:1;transform:none;transition-delay:.55s}
+.loaded .hero .sub{opacity:1;transform:none;transition-delay:.7s}
+.loaded .hero .hero-links{opacity:1;transform:none;transition-delay:.85s}
+.sub{margin-top:30px;max-width:52ch;color:var(--mute);font-size:18px}
+.hero .sub{margin-left:auto;margin-right:auto;max-width:58ch;color:#CDC5D4;text-shadow:0 1px 6px rgba(7,6,11,.95),0 2px 28px rgba(7,6,11,.9)}
+.hero-links{margin-top:38px;display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+.hero-links a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--mute);border-bottom:1px solid var(--hair);padding-bottom:3px}
+.hero-links a:hover{color:var(--ember);border-color:var(--ember);text-decoration:none}
+.scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;opacity:0;transition:opacity 1.4s var(--ease) 1.6s}
+.loaded .scroll-cue{opacity:1}
+.scroll-cue .line{width:1px;height:44px;background:linear-gradient(var(--ember),transparent);animation:drip 2.2s var(--ease) infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---- ticker ---- */
+.ticker{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);overflow:hidden;padding:14px 0;position:relative;z-index:2;background:rgba(7,6,11,.4)}
+.ticker-track{display:flex;gap:56px;white-space:nowrap;width:max-content;animation:tick 40s linear infinite}
+.ticker span{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.ticker b{color:var(--ember);font-weight:400}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+/* ---- reveal ---- */
+.rev{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rev.in{opacity:1;transform:none}
+
+/* ---- cinematic chapter scenes: text composed with the formation ---- */
+.scene{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;padding:0}
+.scene-inner{max-width:860px;margin:0 auto;padding:0 26px;will-change:transform,opacity;position:relative}
+/* text protection: a soft pocket of dark space behind every scene's copy,
+   so headlines read while the formation burns around them */
+.scene-inner::before,.hero-inner::before,footer .wrap::before{
+  content:"";position:absolute;inset:-12% -18%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 62% 55% at 50% 50%,rgba(7,6,11,.82),rgba(7,6,11,.5) 52%,transparent 78%)}
+.hero-inner{position:relative}
+footer .wrap{position:relative}
+.scene-inner .label{display:block;margin-bottom:22px}
+.scene-h{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.4vw,84px);line-height:1.02;letter-spacing:-.015em;text-shadow:0 2px 10px rgba(7,6,11,.95),0 6px 50px rgba(7,6,11,.9)}
+.scene-h em{font-style:italic;background:linear-gradient(100deg,var(--ember),var(--rose) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.scene-sub{margin:22px auto 0;max-width:46ch;color:#CDC5D4;font-size:17px;text-shadow:0 1px 6px rgba(7,6,11,.95),0 2px 28px rgba(7,6,11,.9)}
+/* text above the galaxy / terrain horizon, like the reference */
+.scene.high{align-items:flex-start;padding-top:16vh}
+.scene .stat-orbit{display:flex;gap:18px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.scene .stat-orbit .metric{animation-duration:7s}
+
+/* ---- sections ---- */
+section{padding:110px 0;position:relative}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:56px;gap:16px;flex-wrap:wrap}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.6vw,56px);letter-spacing:-.01em}
+h2,h3{text-shadow:0 2px 30px rgba(7,6,11,.85)}
+.ghost{position:absolute;top:40px;right:0;font-family:var(--serif);font-size:clamp(120px,22vw,300px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(239,234,226,.05);pointer-events:none;user-select:none;z-index:1}
+
+/* ---- work rows ---- */
+.work{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:start;padding:64px 0}
+.work+.work{border-top:1px solid var(--hair)}
+.work.flip .w-info{order:2}
+.work.flip .w-demo{order:1}
+.w-index{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.2em;margin-bottom:16px;display:flex;gap:14px;align-items:center}
+.w-index .rule{height:1px;width:44px;background:var(--hair)}
+h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,42px);line-height:1.06;margin-bottom:16px}
+h3 em{font-style:italic;color:var(--ember)}
+.w-info{position:relative}
+.w-info::before{content:"";position:absolute;inset:-8% -10%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(7,6,11,.7),rgba(7,6,11,.35) 55%,transparent 80%)}
+.w-info p{color:#C4BBCC;font-size:16px;max-width:48ch;text-shadow:0 1px 5px rgba(7,6,11,.9),0 1px 18px rgba(7,6,11,.85)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+.chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:20px;color:var(--mute);border:1px solid var(--hair)}
+.chip.hot{color:var(--ember);border-color:rgba(232,162,101,.4);background:rgba(232,162,101,.06)}
+.chip.ok{color:var(--live);border-color:rgba(123,201,168,.35);background:rgba(123,201,168,.06)}
+.metrics{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+.metric{padding:14px 20px;border:1px solid var(--hair);border-radius:12px;background:rgba(15,13,22,.55);backdrop-filter:blur(8px);box-shadow:0 20px 40px -25px rgba(0,0,0,.8),inset 0 1px 0 rgba(239,234,226,.05);animation:float 6.5s ease-in-out infinite}
+.metric:nth-child(2){animation-delay:-2.2s}
+.metric:nth-child(3){animation-delay:-4.4s}
+.metric .n{font-family:var(--serif);font-size:26px;color:var(--ink)}
+.metric .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:2px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.w-links{margin-top:28px;display:flex;gap:20px;flex-wrap:wrap}
+.w-links a{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em}
+
+/* ---- demo shells ---- */
+.demo{background:rgba(12,10,18,.93);backdrop-filter:blur(12px);border:1px solid var(--hair);border-radius:12px;overflow:hidden;box-shadow:0 40px 80px -35px rgba(0,0,0,.7),0 0 60px -30px rgba(139,123,216,.25);animation:float 8s ease-in-out infinite}
+.work.flip .demo{animation-delay:-4s}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border-bottom:1px solid var(--hair)}
+.demo-bar .l{display:flex;gap:10px;align-items:center}
+.demo-bar .label{font-size:9.5px}
+.demo-body{font-family:var(--mono);font-size:12.5px;line-height:2;padding:18px 20px;min-height:250px;color:#BCB3C4}
+.demo-foot{padding:10px 16px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.demo-foot .label{font-size:9px}
+.btn{background:none;border:1px solid rgba(232,162,101,.45);color:var(--ember);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:20px;transition:all .3s var(--ease)}
+.btn:hover{background:rgba(232,162,101,.12);box-shadow:0 0 20px -6px rgba(232,162,101,.5)}
+.t{color:var(--dim);margin-right:10px}
+.k{color:var(--ember)}
+.ok-t{color:var(--live)}
+.bad{color:var(--rose)}
+.demo-body .row{opacity:0;transform:translateY(6px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.demo-body .row.show{opacity:1;transform:none}
+.rca{border:1px solid rgba(232,162,101,.3);border-radius:8px;padding:12px 14px;margin:10px 0;background:rgba(232,162,101,.05)}
+.rca .h{color:var(--ember);font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+.pr{border:1px solid rgba(123,201,168,.35);border-radius:8px;padding:12px 14px;margin:10px 0;background:rgba(123,201,168,.05)}
+.pr .h{color:var(--live);font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+
+/* ---- leaderboard ---- */
+.lb-row{display:grid;grid-template-columns:110px 1fr 64px;gap:12px;align-items:center;margin:14px 0}
+.lb-name{font-size:11px;color:var(--ink)}
+.lb-track{height:8px;background:rgba(239,234,226,.06);border-radius:6px;overflow:hidden}
+.lb-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--ember),var(--rose),var(--violet));width:0;transition:width 1.6s var(--ease)}
+.lb-val{font-size:10.5px;color:var(--dim);text-align:right}
+
+/* ---- shipping ---- */
+.ship-row{display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:baseline;padding:26px 4px;border-bottom:1px solid var(--hair)}
+.ship-row:first-of-type{border-top:1px solid var(--hair)}
+.ship-row h4{font-family:var(--serif);font-weight:400;font-size:23px}
+.ship-row{background:rgba(7,6,11,.45);backdrop-filter:blur(2px)}
+.ship-row p{color:#C0B7C8;font-size:15px;max-width:58ch}
+.ship-row .label{white-space:nowrap}
+
+/* ---- production ---- */
+.prod{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);border-radius:12px;overflow:hidden}
+.prod-card{background:rgba(15,13,22,.85);backdrop-filter:blur(8px);padding:36px 34px;transition:background .5s var(--ease),box-shadow .5s var(--ease)}
+.prod-card:hover{background:rgba(23,19,32,.92);box-shadow:inset 0 0 60px -40px rgba(139,123,216,.4)}
+.prod-card h4{font-family:var(--serif);font-weight:400;font-size:22px;margin:14px 0 10px}
+.prod-card p{color:#C0B7C8;font-size:15px}
+.prod-card .label{color:var(--ember)}
+
+/* ---- writing + footer ---- */
+.write-row{display:flex;justify-content:space-between;align-items:baseline;padding:24px 4px;border-bottom:1px solid var(--hair);gap:20px}
+.write-row:first-of-type{border-top:1px solid var(--hair)}
+footer{min-height:100vh;display:flex;align-items:center;text-align:center;padding:80px 0;position:relative}
+footer .wrap{will-change:transform,opacity}
+footer h2{max-width:22ch;margin:18px auto 24px;font-size:clamp(36px,5.4vw,64px)}
+footer .sub{margin-left:auto;margin-right:auto}
+footer .foot-links{justify-content:center}
+footer h2 em{font-style:italic;background:linear-gradient(100deg,var(--ember),var(--rose) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot-links{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px}
+.foot-links a{font-family:var(--mono);font-size:12px;letter-spacing:.1em}
+.fine{margin-top:80px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--dim)}
+
+/* ---- cursor ---- */
+#cur{position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;background:var(--ember);z-index:300;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:screen}
+#cur2{position:fixed;top:0;left:0;width:36px;height:36px;border-radius:50%;border:1px solid rgba(232,162,101,.35);z-index:299;pointer-events:none;transform:translate(-50%,-50%)}
+@media(pointer:coarse){#cur,#cur2{display:none}}
+
+@media(max-width:880px){
+  .work,.work.flip{grid-template-columns:1fr;gap:30px}
+  .work.flip .w-info{order:1}.work.flip .w-demo{order:2}
+  .prod{grid-template-columns:1fr}
+  .ship-row{grid-template-columns:1fr;gap:8px}
+  nav ul{gap:16px}
+  nav ul li:nth-child(n+4){display:none}
+  #hud{display:none}
+  .ghost{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  h1 .ln span,.hero .sub,.hero .hero-links,.hero .status{transform:none!important;opacity:1!important;transition:none!important}
+  .rev{opacity:1!important;transform:none!important;transition:none!important}
+  .demo-body .row{opacity:1;transform:none;transition:none}
+  .lb-fill{transition:none}
+  .scroll-cue .line{animation:none}
+  .metric,.demo{animation:none}
+}
+</style>
+</head>
+<body>
+<canvas id="cosmos" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="prog" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div><div id="cur2" aria-hidden="true"></div>
+
+<div id="hud" aria-hidden="true">
+  <a href="#top" class="on"><span class="nm">signal</span><span class="dot"></span></a>
+  <a href="#work"><span class="nm">veil</span><span class="dot"></span></a>
+  <a href="#production"><span class="nm">terrain</span><span class="dot"></span></a>
+  <a href="#shipping"><span class="nm">galaxy</span><span class="dot"></span></a>
+  <a href="#contact"><span class="nm">beam</span><span class="dot"></span></a>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">nan.jpg</a>
+    <ul>
+      <li><a href="#work">work</a></li>
+      <li><a href="#production">production</a></li>
+      <li><a href="#shipping">shipping</a></li>
+      <li><a href="#writing">writing</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div class="status">
+      <span class="pip" aria-hidden="true"></span>
+      <span class="label" style="color:var(--mute)">nandini kansal · agentic systems engineer</span>
+    </div>
+    <h1>
+      <span class="ln"><span class="rv0">i build agents</span></span>
+      <span class="ln"><span class="rv1">that do real work,</span></span>
+      <span class="ln"><span class="rv2">and <em>show their work</em>.</span></span>
+    </h1>
+    <p class="sub">Founding CTO of Overcast, where autonomous agents ran incident response end to end. Engineer at GoDaddy shipping workflow orchestration at platform scale. Founder of Soma. I think agents should be visible: their memory, their reasoning, their failure modes. Everything below runs, and most of it runs on this page.</p>
+    <div class="hero-links">
+      <a href="https://github.com/Nandinik12">github</a>
+      <a href="https://x.com/Nandinikansal4">x / nan.jpg</a>
+      <a href="https://www.linkedin.com/in/nandini-kansal-347b441b6/">linkedin</a>
+      <a href="mailto:nandinikansal123@gmail.com">email</a>
+      <a href="/Nandini_Kansal_Resume.pdf">resume</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="line"></span><span class="label">scroll · the particles follow the story</span></div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker">
+    <span><b>langgraph</b> agent pipelines</span><span>claude api · tool use</span><span><b>contextual retrieval</b></span><span>trajectory evals</span><span><b>aws step functions</b> at scale</span><span>fastapi · postgres · redis</span><span><b>react + typescript</b></span><span>incident response</span><span><b>$0.004</b> per automated incident</span><span>multi tenant auth</span>
+  </div>
+</div>
+
+<section class="scene" id="scene-work" aria-label="chapter: work">
+  <div class="scene-inner">
+    <span class="label">01 · selected work</span>
+    <h2 class="scene-h">systems you can<br><em>watch think</em>.</h2>
+    <p class="scene-sub">Two agent platforms, built end to end. The veil lifts below. Every demo on this page actually runs.</p>
+  </div>
+</section>
+
+<section id="work">
+  <div class="ghost" data-par="0.22">01</div>
+  <div class="wrap">
+    <div class="sec-head rev">
+      <h2 data-par="0.06">selected work</h2>
+      <span class="label">the demos below are real and interactive</span>
+    </div>
+
+    <article class="work rev">
+      <div class="w-info" data-par="0.09">
+        <div class="w-index">01 <span class="rule"></span> founding cto · nov 2025 to apr 2026</div>
+        <h3>overcast: production breaks, <em>agents open the PR</em></h3>
+        <p>An autonomous production reliability platform I built end to end as founding CTO. SDKs stream logs, traces, and metrics from inside the application. A LangGraph agent pipeline detects the incident, correlates across services, performs root cause analysis with an evidence timeline, and opens a GitHub pull request with the fix. A quick check gate held LLM cost to roughly $0.004 per automated incident.</p>
+        <div class="chips"><span class="chip hot">langgraph</span><span class="chip">fastapi</span><span class="chip">postgres + redis</span><span class="chip">react + ts</span><span class="chip">multi tenant auth</span></div>
+        <div class="metrics">
+          <div class="metric"><div class="n">$0.004</div><div class="l">cost per incident</div></div>
+          <div class="metric"><div class="n">6</div><div class="l">agents in pipeline</div></div>
+          <div class="metric"><div class="n">&lt;2 min</div><div class="l">detect to PR</div></div>
+        </div>
+        <div class="w-links"><span class="label" style="color:var(--dim)">architecture writeup and demo film: in progress</span></div>
+      </div>
+      <div class="w-demo demo">
+        <div class="demo-bar">
+          <div class="l"><span class="pip" style="background:var(--rose);box-shadow:0 0 8px rgba(201,123,142,.7)"></span><span class="label" style="color:var(--rose)">incident pipeline · simulation</span></div>
+          <span class="label">checkout service</span>
+        </div>
+        <div class="demo-body" id="oc-demo" aria-live="polite"></div>
+        <div class="demo-foot">
+          <span class="label">a compressed replay of the real pipeline</span>
+          <button class="btn" id="oc-btn">inject a bug</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="work flip rev">
+      <div class="w-info" data-par="0.09">
+        <div class="w-index">02 <span class="rule"></span> founder and sole engineer · usesoma.app</div>
+        <h3>soma: an agentic <em>personal OS</em></h3>
+        <p>A multi step agent loop on the Claude API with tool use, model routing, and per run budget caps. Long term memory through contextual retrieval. A nightly learning agent that updates its model of you while you sleep, graded by a trajectory eval harness that scores tool choice, arguments, and end state separately. And a physical plant that thrives or droops with your alignment score, because software that knows you should be able to look you in the eye.</p>
+        <div class="chips"><span class="chip ok">live product</span><span class="chip">claude api</span><span class="chip">contextual retrieval</span><span class="chip">react native</span><span class="chip">supabase</span><span class="chip">raspberry pi</span></div>
+        <div class="metrics">
+          <div class="metric"><div class="n">4</div><div class="l">agents in the loop</div></div>
+          <div class="metric"><div class="n">nightly</div><div class="l">learning runs</div></div>
+          <div class="metric"><div class="n">1</div><div class="l">living plant</div></div>
+        </div>
+        <div class="w-links"><a href="https://usesoma.app">usesoma.app →</a></div>
+      </div>
+      <div class="w-demo demo">
+        <div class="demo-bar">
+          <div class="l"><span class="pip"></span><span class="label" style="color:var(--live)">agent trace · nightly brain run</span></div>
+          <span class="label">soma</span>
+        </div>
+        <div class="demo-body" id="soma-demo" aria-live="polite"></div>
+        <div class="demo-foot">
+          <span class="label">every soma run produces a trace like this</span>
+          <button class="btn" id="soma-btn">replay</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="scene high" id="scene-production" aria-label="chapter: production">
+  <div class="scene-inner">
+    <span class="label">02 · production</span>
+    <h2 class="scene-h">an ocean of traffic.<br><em>I've been paged for it.</em></h2>
+    <p class="scene-sub">GoDaddy's Airo platform, 2024 to present. The waves below are calmer than the incidents were.</p>
+  </div>
+</section>
+
+<section id="production">
+  <div class="ghost" data-par="0.22">02</div>
+  <div class="wrap">
+    <div class="sec-head rev">
+      <h2 data-par="0.06">production scar tissue</h2>
+      <span class="label">godaddy · airo platform · 2024 to present</span>
+    </div>
+    <div class="prod rev">
+      <div class="prod-card">
+        <span class="label">long running orchestration</span>
+        <h4>cold hibernation, shipped end to end</h4>
+        <p>A two tier archive and restore system for inactive apps on AWS Step Functions: backup validation gates, cross cell restores with secret migration, distributed locking. Cut per app infrastructure cost for the archived fleet by 75%.</p>
+      </div>
+      <div class="prod-card">
+        <span class="label">incident response</span>
+        <h4>the 25,000 event ceiling</h4>
+        <p>A DNS verification retry loop quietly hit the Step Functions execution history limit in production. I diagnosed it and redesigned the retry semantics. Unbounded loops are the agent problem too.</p>
+      </div>
+      <div class="prod-card">
+        <span class="label">reliability engineering</span>
+        <h4>races, leaks, and coverage</h4>
+        <p>Root caused a backup registration race behind intermittent restore failures. Shipped an orphaned resource cleanup pipeline nobody had ticketed. Drove test coverage from 70 to 90 percent with enforcement that stuck.</p>
+      </div>
+      <div class="prod-card">
+        <span class="label">agents at work</span>
+        <h4>runbook agent prototype</h4>
+        <p>Hackathon build with the network operations team: an agent that reads live incident context and proposes remediation grounded in runbooks. The seed of Overcast's remediation design, and of half the placards in the museum below.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene high" id="scene-shipping" aria-label="chapter: shipping">
+  <div class="scene-inner">
+    <span class="label">03 · shipping now</span>
+    <h2 class="scene-h">three flagships,<br><em>already in motion</em>.</h2>
+    <p class="scene-sub">One teaches people to fear the right things. One makes a machine grow. One makes a machine remember.</p>
+    <div class="stat-orbit">
+      <div class="metric"><div class="n">3</div><div class="l">builds in public</div></div>
+      <div class="metric"><div class="n">summer '26</div><div class="l">the season of proof</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="shipping">
+  <div class="ghost" data-par="0.22">03</div>
+  <div class="wrap">
+    <div class="sec-head rev">
+      <h2 data-par="0.06">shipping now</h2>
+      <span class="label">three flagships, built in public · summer 2026</span>
+    </div>
+    <div class="rev">
+      <div class="ship-row">
+        <span class="label" style="color:var(--ember)">phase 1</span>
+        <div>
+          <h4>the museum of agent failures</h4>
+          <p>An interactive web museum where every exhibit is a live, sandboxed agent failing in a famous way, and you can trigger it yourself. The infinite loop wing, where it burns a fake budget in real time. The prompt injection wing, where you plant the malicious doc. The goodharting wing, the sycophancy wing, the multi agent cascade wing. Every exhibit has a placard: the mechanism, the real incident it mirrors, the fix, and a toggle that runs the defended version and lets you watch it survive.</p>
+        </div>
+        <a href="https://x.com/Nandinikansal4" class="label" style="color:var(--ember)">follow the build →</a>
+      </div>
+      <div class="ship-row">
+        <span class="label" style="color:var(--ember)">phase 2</span>
+        <div>
+          <h4>the teacher</h4>
+          <p>A frontier agent whose entire job is raising a small open model. It designs the curriculum, generates and curates the training data, kicks off a LoRA fine tune each week, evals its student, writes a progress report, and adapts its teaching to what the student got wrong. The learning curves publish over months: an agent making pedagogical decisions about another model, in public.</p>
+        </div>
+        <a href="https://x.com/Nandinikansal4" class="label" style="color:var(--ember)">follow the build →</a>
+      </div>
+      <div class="ship-row">
+        <span class="label" style="color:var(--ember)">capstone</span>
+        <div>
+          <h4>soma writes</h4>
+          <p>Soma keeps a real, physical, ink on paper journal. A pen plotter, a real notebook, one entry a day in its own voice: what it decided, what it consolidated into memory, what it got wrong. Photographed and posted automatically. After three months you are holding a physical volume of a machine's memory, and there is a shelf of them growing.</p>
+        </div>
+        <a href="https://x.com/Nandinikansal4" class="label" style="color:var(--ember)">follow the build →</a>
+      </div>
+    </div>
+
+    <article class="work rev" style="border:none;padding-top:64px">
+      <div class="w-info" data-par="0.09">
+        <div class="w-index">preview <span class="rule"></span> the teacher's report card</div>
+        <h3>an agent, <em>raising a model</em></h3>
+        <p>Every week the teacher fine tunes its student, runs the evals, and files a report card. The learning curves publish over months. The format below shows sample data until the first semester ends.</p>
+      </div>
+      <div class="w-demo demo">
+        <div class="demo-bar">
+          <div class="l"><span class="pip" style="background:var(--ember);box-shadow:0 0 8px rgba(232,162,101,.7)"></span><span class="label" style="color:var(--ember)">report card · sample format</span></div>
+          <span class="label">student score</span>
+        </div>
+        <div class="demo-body" id="lb-demo" style="min-height:200px"></div>
+        <div class="demo-foot">
+          <span class="label">real curves publish with the first semester</span>
+          <button class="btn" id="lb-btn">rerun</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="writing">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <h2 data-par="0.06">writing</h2>
+      <span class="label">building intelligent things without losing yourself</span>
+    </div>
+    <div class="rev">
+      <div class="write-row"><span style="font-family:var(--serif);font-size:19px;color:var(--mute)">opening night at the museum of agent failures</span><span class="label">x thread · soon</span></div>
+      <div class="write-row"><span style="font-family:var(--serif);font-size:19px;color:var(--mute)">the week the teacher goodharted its own student</span><span class="label">deep dive · soon</span></div>
+      <div class="write-row"><span style="font-family:var(--serif);font-size:19px;color:var(--mute)">three failures trajectory grading caught that vibes missed</span><span class="label">evals · soon</span></div>
+      <div class="write-row"><a href="https://x.com/Nandinikansal4">everything else, live on x →</a><span class="label">nan.jpg</span></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <span class="label">currently interviewing · san francisco</span>
+    <h2>if your agents need to work in production, <em>we should talk.</em></h2>
+    <p class="sub">Agentic engineering, forward deployed engineering, and applied roles. I have built agent platforms as a founding CTO, shipped orchestration at platform scale, and been paged when it breaks.</p>
+    <div class="foot-links">
+      <a href="mailto:nandinikansal123@gmail.com">nandinikansal123@gmail.com</a>
+      <a href="https://github.com/Nandinik12">github</a>
+      <a href="https://www.linkedin.com/in/nandini-kansal-347b441b6/">linkedin</a>
+      <a href="https://x.com/Nandinikansal4">x</a>
+      <a href="/Nandini_Kansal_Resume.pdf">resume</a>
+    </div>
+    <p class="fine">designed and written by me, with agents watching. one particle system, five formations. © 2026 nandini kansal</p>
+  </div>
+</footer>
+
+<script>
+const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+/* ============================================================
+   the cosmos — one 3D particle system, five formations
+   ring (plasma torus) → veil (pinched curtain) → galaxy
+   (hot core + disk) → terrain (particle ocean) → beam
+   ============================================================ */
+(function(){
+  const TAU = Math.PI*2;
+  const c = document.getElementById('cosmos');
+  const ctx = c.getContext('2d');
+  const DPR = Math.min(devicePixelRatio||1, 2);
+  let W,H,R,CX,CY;
+  function size(){
+    W = c.width = innerWidth*DPR; H = c.height = innerHeight*DPR;
+    c.style.width = innerWidth+'px'; c.style.height = innerHeight+'px';
+    R = Math.min(W,H)*0.40; CX = W/2; CY = H/2;
+  }
+  size(); addEventListener('resize', size);
+
+  const MOBILE = matchMedia('(pointer:coarse)').matches || innerWidth < 880;
+  const N = MOBILE ? 3200 : 8500;
+
+  /* electric palette */
+  const EMBER=[255,172,98], ROSE=[255,118,152], VIOLET=[146,124,255], BLUE=[98,152,255], TEAL=[98,224,204], WHITE=[255,245,235];
+  function mix3(a,b,cc,m){
+    if(m<=.5){const k=m*2;return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k];}
+    const k=(m-.5)*2;return[b[0]+(cc[0]-b[0])*k,b[1]+(cc[1]-b[1])*k,b[2]+(cc[2]-b[2])*k];
+  }
+  const gauss=()=> (Math.random()+Math.random()+Math.random())/3-0.5;
+
+  const COLS = 110;
+  const ROWS = Math.ceil(N/COLS);
+  const parts=[];
+  for(let i=0;i<N;i++){
+    parts.push({
+      t:i/(N-1),
+      u:(i%COLS)/(COLS-1), v:Math.floor(i/COLS)/(ROWS-1),
+      r1:Math.random(), r2:Math.random(), r3:Math.random(),
+      g:gauss(), core:Math.random()<0.12,
+      x:(Math.random()-.5)*3, y:(Math.random()-.5)*3, z:(Math.random()-.5)*3,
+      tw:Math.random()*TAU,
+      cr:255,cg:172,cb:98
+    });
+  }
+  const stars=[];
+  for(let i=0;i<(MOBILE?70:170);i++)stars.push({x:Math.random(),y:Math.random(),s:Math.random()*1.3*DPR+.4,p:Math.random()*TAU});
+
+  /* ---- formations: 3D targets. m = palette mix 0..1, m<0 = white hot ---- */
+  const F = {
+    /* dense plasma torus with electric filament noise */
+    ring(p,tm){
+      const a = p.t*TAU;
+      const fil = Math.sin(a*3+tm*.5+p.r1*8)*.5 + Math.sin(a*7-tm*.8+p.r2*12)*.32 + Math.sin(a*13+tm*1.2)*.18;
+      const rr = 1 + fil*.075 + p.g*.34*(1+.7*Math.sin(a*5-tm*.4+p.r3*9));
+      return {x:Math.cos(a)*rr, y:Math.sin(a)*rr, z:p.g*.5,
+        m: p.r3<.05 ? -1 : (Math.sin(a-.7)+1)/2};
+    },
+    /* pinched particle curtain — waist stays clear so the headline owns it */
+    veil(p,tm){
+      const u=p.u, v=p.v;
+      const w=Math.abs(v-.5)*2;
+      const pinch = .34 + .95*Math.pow(w, 1.6);
+      /* particles thin out near the waist: push them toward the sheet's edges */
+      const uu = w<.42 ? (u<.5 ? u*.5 : .75+u*.25) : u;
+      const x = (uu-.5)*2.6*pinch + Math.sin(v*7+tm*.7)*.05;
+      const y = (v-.5)*2.7;
+      const z = Math.sin(uu*TAU+v*5+tm*.55)*.28*pinch;
+      return {x,y,z, m:uu};
+    },
+    /* galaxy: white-hot core + flat disk with distinct rings, like saturn */
+    galaxy(p,tm){
+      if(p.core){
+        const r = Math.abs(p.g)*.32, a = p.r1*TAU + tm*.7;
+        return {x:Math.cos(a)*r, y:p.g*.09, z:Math.sin(a)*r, m:-1};
+      }
+      let r;
+      if(p.r2<.3) r = .3+p.r1*.28;                      /* diffuse inner disk */
+      else r = [ .78, 1.0, 1.24 ][Math.floor((p.r2-.3)/.2334)] + p.g*.09; /* three rings */
+      const a = p.t*TAU + tm*(.45/r + .06);
+      const rr = r*(1+.03*Math.sin(a*3+p.r3*9));
+      return {x:Math.cos(a)*rr, y:p.g*.05, z:Math.sin(a)*rr,
+        m:Math.min(1,(r-.3)/1.0)};
+    },
+    /* flowing particle ocean receding to the horizon */
+    terrain(p,tm){
+      const u=p.u, v=p.v;
+      const x=(u-.5)*3.6, zz=(v-.12)*3.0;
+      const h = Math.sin(x*1.7+tm*.8+zz*1.3)*.14 + Math.cos(x*3.2-tm*.55+zz*2.1)*.08 + Math.sin(zz*2.6+tm*.4)*.06;
+      return {x, y:.42-h, z:zz-1.2, m:u};
+    },
+    /* luminous rising column */
+    beam(p,tm){
+      const yy=(p.t-.5)*2.5;
+      const a=p.r1*TAU + tm*(.5+p.r2*.7);
+      const r=(.1+Math.abs(p.g)*.34)*(1+.45*Math.sin(yy*2.6+tm*.9));
+      const sway=Math.sin(yy*1.8+tm*.6)*.1;
+      return {x:Math.cos(a)*r+sway, y:yy, z:Math.sin(a)*r,
+        m: p.r3<.07 ? -1 : (yy+1.25)/2.5};
+    }
+  };
+  /* palette (3 stops), camera tilt, spin, core flare strength */
+  const CFG = {
+    ring:    {pal:[EMBER,ROSE,VIOLET], tilt:-.16, spin:.05, hot:0},
+    veil:    {pal:[TEAL,VIOLET,ROSE],  tilt:-.05, spin:.10, hot:0},
+    galaxy:  {pal:[ROSE,VIOLET,BLUE],  tilt:-.36, spin:.06, hot:1},
+    terrain: {pal:[BLUE,VIOLET,EMBER], tilt:-.34, spin:0,   hot:0},
+    beam:    {pal:[EMBER,WHITE,BLUE],  tilt:-.08, spin:.04, hot:.7}
+  };
+  const SECTIONS = [
+    {sel:'#top',              f:'ring',    ox:0,   oy:-.04, dim:1},
+    {sel:'#scene-work',       f:'veil',    ox:0,   oy:0,    dim:1},
+    {sel:'#work',             f:'veil',    ox:0,   oy:0,    dim:.4},
+    {sel:'#scene-production', f:'terrain', ox:0,   oy:.22,  dim:1},
+    {sel:'#production',       f:'terrain', ox:0,   oy:.12,  dim:.42},
+    {sel:'#scene-shipping',   f:'galaxy',  ox:0,   oy:.18,  dim:1},
+    {sel:'#shipping',         f:'galaxy',  ox:0,   oy:.05,  dim:.42},
+    {sel:'#writing',          f:'beam',    ox:.9,  oy:.05,  dim:.5},
+    {sel:'#contact',          f:'beam',    ox:.95, oy:.05,  dim:1}
+  ];
+  const ORDER=['ring','veil','terrain','galaxy','beam'];
+
+  let cur='ring', ox=0, oy=-.04, dim=1, sdim=1, sox=0, soy=-.04, mx=0,my=0,smx=0,smy=0;
+  addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2;},{passive:true});
+
+  function pickSection(){
+    const mid = scrollY + innerHeight*.5;
+    let best = SECTIONS[0];
+    for(const s of SECTIONS){
+      const el=document.querySelector(s.sel);
+      if(el && el.offsetTop<=mid) best=s;
+    }
+    if(best.f!==cur || best.dim!==dim || best.ox!==ox){ cur=best.f; ox=best.ox; oy=best.oy; dim=best.dim; }
+    const idx=Math.max(0,ORDER.indexOf(best.f));
+    document.querySelectorAll('#hud a').forEach((a,i)=>a.classList.toggle('on',i===idx));
+  }
+  addEventListener('scroll',pickSection,{passive:true});
+  pickSection();
+
+  let time=0, last=performance.now();
+  function frame(now){
+    const dt=Math.min((now-last)/1000,.05); last=now; time+=dt;
+    smx+=(mx-smx)*.04; smy+=(my-smy)*.04;
+    sdim+=(dim-sdim)*.05; soy+=(oy-soy)*.05; sox+=(ox-sox)*.05;
+    ctx.clearRect(0,0,W,H);
+
+    /* starfield */
+    for(const s of stars){
+      const al=.07+.2*Math.abs(Math.sin(time*.5+s.p));
+      ctx.fillStyle=`rgba(239,234,226,${al})`;
+      ctx.fillRect(s.x*W,s.y*H,s.s,s.s);
+    }
+
+    const cfg=CFG[cur], fx=F[cur], pal=cfg.pal;
+    const cx=CX+sox*R+smx*R*.05, cy=CY+soy*H+smy*R*.05;
+    const yaw=Math.sin(time*cfg.spin)*.5+smx*.18;
+    const cosY=Math.cos(yaw), sinY=Math.sin(yaw);
+    const tilt=cfg.tilt+smy*.06;
+    const cosX=Math.cos(tilt), sinX=Math.sin(tilt);
+    const persp=2.3;
+
+    /* white-hot core flare */
+    if(cfg.hot>0){
+      const fr=R*.55*cfg.hot;
+      const g=ctx.createRadialGradient(cx,cy,0,cx,cy,fr);
+      g.addColorStop(0,`rgba(255,242,232,${(.5*cfg.hot*sdim).toFixed(3)})`);
+      g.addColorStop(.25,`rgba(${pal[0][0]|0},${pal[0][1]|0},${pal[0][2]|0},${(.22*cfg.hot*sdim).toFixed(3)})`);
+      g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.globalCompositeOperation='lighter';
+      ctx.fillStyle=g;
+      ctx.fillRect(cx-fr,cy-fr,fr*2,fr*2);
+      ctx.globalCompositeOperation='source-over';
+    }
+
+    ctx.globalCompositeOperation='lighter';
+    for(const p of parts){
+      const tgt=fx(p,time);
+      p.x+=(tgt.x-p.x)*.055;
+      p.y+=(tgt.y-p.y)*.055;
+      p.z+=(tgt.z-p.z)*.055;
+      /* camera: yaw then tilt, perspective divide */
+      const x1=p.x*cosY-p.z*sinY, z1=p.x*sinY+p.z*cosY;
+      const y1=p.y*cosX-z1*sinX, z2=p.y*sinX+z1*cosX;
+      const s=persp/(persp+Math.max(z2,-1.4));
+      const px=cx+x1*R*s, py=cy+y1*R*s;
+      const hot=tgt.m<0;
+      const tc=hot?WHITE:mix3(pal[0],pal[1],pal[2],tgt.m);
+      p.cr+=(tc[0]-p.cr)*.07; p.cg+=(tc[1]-p.cg)*.07; p.cb+=(tc[2]-p.cb)*.07;
+      const twk=.55+.45*Math.sin(time*1.1+p.tw);
+      const depth=Math.max(.2,Math.min(1,s*s*.95));
+      const al=(hot?.8:.2+.4*twk)*sdim*depth;
+      const sz=Math.min((hot?2.4:1.0+p.r2*1.8)*DPR*s, 4.2*DPR);
+      ctx.fillStyle=`rgba(${p.cr|0},${p.cg|0},${p.cb|0},${al.toFixed(3)})`;
+      ctx.fillRect(px,py,sz,sz);
+    }
+    ctx.globalCompositeOperation='source-over';
+    if(!REDUCE)requestAnimationFrame(frame);
+  }
+  if(REDUCE){
+    for(let k=0;k<200;k++){for(const p of parts){const tgt=F[cur](p,0);p.x+=(tgt.x-p.x)*.1;p.y+=(tgt.y-p.y)*.1;p.z+=(tgt.z-p.z)*.1;}}
+    frame(performance.now());
+    addEventListener('scroll',()=>{pickSection();frame(performance.now());},{passive:true});
+  } else requestAnimationFrame(frame);
+})();
+
+/* ================= load sequence ================= */
+addEventListener('load',()=>document.body.classList.add('loaded'));
+setTimeout(()=>document.body.classList.add('loaded'),300);
+
+/* ================= scroll reveals ================= */
+(function(){
+  if(REDUCE) return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0.12});
+  document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+})();
+
+/* ================= ticker duplicate ================= */
+(function(){
+  const t=document.getElementById('ticker');
+  t.innerHTML += t.innerHTML;
+})();
+
+/* ================= generic line player ================= */
+function play(el,lines,done){
+  el.innerHTML='';
+  let i=0;
+  (function step(){
+    if(i>=lines.length){done&&done();return}
+    const d=document.createElement('div');
+    d.className='row';
+    d.innerHTML=lines[i].html;
+    el.appendChild(d);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('show')));
+    const wait=REDUCE?0:lines[i].wait;
+    i++;
+    setTimeout(step,wait);
+  })();
+}
+
+/* ================= overcast demo ================= */
+(function(){
+  const el=document.getElementById('oc-demo');
+  const lines=[
+    {html:'<span class="t">14:02:11</span>POST /checkout 200 · 182ms',wait:280},
+    {html:'<span class="t">14:02:12</span>POST /checkout 200 · 190ms',wait:280},
+    {html:'<span class="t">14:02:14</span><span class="bad">POST /checkout 500 · TypeError: cannot read \'total\' of undefined</span>',wait:420},
+    {html:'<span class="t">14:02:15</span><span class="bad">error rate 0.2% → 14% in 60s</span>',wait:500},
+    {html:'<span class="k">anomaly_detection</span> incident opened · correlating across 3 services',wait:750},
+    {html:'<span class="k">log_analysis</span> null cart object when coupon service times out',wait:750},
+    {html:'<div class="rca"><div class="h">root cause</div>checkout reads cart.total before the coupon fallback resolves. regression introduced in commit 8f2c1a, deploy 14:00.</div>',wait:1050},
+    {html:'<span class="k">remediation</span> generating patch · adding fallback guard + timeout handling',wait:800},
+    {html:'<div class="pr"><div class="h">✓ pull request opened</div>fix: guard cart resolution when coupon service degrades · 2 files · tests included</div>',wait:600},
+    {html:'<span class="ok-t">detect → diagnose → fix → PR: 2m 41s of simulated time</span>',wait:400},
+  ];
+  const run=()=>play(el,lines);
+  document.getElementById('oc-btn').addEventListener('click',run);
+  new IntersectionObserver((es,io)=>{if(es[0].isIntersecting){run();io.disconnect()}},{threshold:0.35}).observe(el);
+})();
+
+/* ================= soma demo ================= */
+(function(){
+  const el=document.getElementById('soma-demo');
+  const lines=[
+    {html:'<span class="t">02:14:07</span><span class="k">retrieve</span> memory: gym consistency, last 14 days <span class="ok-t">· 6 chunks</span>',wait:600},
+    {html:'<span class="t">02:14:09</span><span class="k">reason</span> alignment trending up, streak intact, no intervention needed',wait:650},
+    {html:'<span class="t">02:14:11</span><span class="k">tool_call</span> update_plant_state(season: thriving, glow: 0.8) <span class="ok-t">· ok</span>',wait:650},
+    {html:'<span class="t">02:14:12</span><span class="k">plan</span> tomorrow: surface the interview prep block before standup',wait:650},
+    {html:'<span class="t">02:14:13</span><span class="k">eval</span> trajectory graded: <span class="ok-t">tool choice ✓ · args ✓ · end state ✓</span>',wait:500},
+    {html:'<span class="t">02:14:13</span><span class="ok-t">run complete · the plant is glowing</span>',wait:400},
+  ];
+  const run=()=>play(el,lines);
+  document.getElementById('soma-btn').addEventListener('click',run);
+  new IntersectionObserver((es,io)=>{if(es[0].isIntersecting){run();io.disconnect()}},{threshold:0.35}).observe(el);
+})();
+
+/* ================= leaderboard demo ================= */
+(function(){
+  const el=document.getElementById('lb-demo');
+  const data=[["week 12",78],["week 8",67],["week 4",52],["week 1",34]];
+  function run(){
+    el.innerHTML=data.map(d=>
+      `<div class="lb-row"><span class="lb-name">${esc(d[0])}</span><div class="lb-track"><div class="lb-fill" data-w="${d[1]}"></div></div><span class="lb-val">${d[1]}.0</span></div>`
+    ).join('');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      el.querySelectorAll('.lb-fill').forEach(f=>f.style.width=f.dataset.w+'%');
+    }));
+  }
+  document.getElementById('lb-btn').addEventListener('click',run);
+  new IntersectionObserver((es,io)=>{if(es[0].isIntersecting){run();io.disconnect()}},{threshold:0.35}).observe(el);
+})();
+
+/* ================= scroll progress ================= */
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+},{passive:true});
+
+/* ================= decode effect ================= */
+(function(){
+  if(REDUCE) return;
+  const CH='abcdefghijklmnopqrstuvwxyz0123456789·';
+  function decode(el){
+    const orig=el.dataset.orig??(el.dataset.orig=el.textContent);
+    let f=0;
+    (function tick(){
+      el.textContent=orig.split('').map((c,i)=> c===' '?' ': i<f?c:CH[Math.random()*CH.length|0]).join('');
+      f+=1+ (orig.length>26?2:0);
+      if(f<=orig.length+1) setTimeout(tick,22); else el.textContent=orig;
+    })();
+  }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){decode(e.target);io.unobserve(e.target)}
+  }),{threshold:0.6});
+  document.querySelectorAll('.sec-head .label, .w-index, .hero .status .label').forEach(el=>io.observe(el));
+})();
+
+/* ================= custom cursor ================= */
+(function(){
+  if(REDUCE||matchMedia('(pointer:coarse)').matches) return;
+  const c1=document.getElementById('cur'), c2=document.getElementById('cur2');
+  let x=innerWidth/2,y=innerHeight/2,x2=x,y2=y;
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;},{passive:true});
+  (function loop(){
+    x2+=(x-x2)*0.14; y2+=(y-y2)*0.14;
+    c1.style.transform=`translate(${x-4}px,${y-4}px)`;
+    c2.style.transform=`translate(${x2-18}px,${y2-18}px)`;
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('pointerenter',()=>{c2.style.borderColor='rgba(232,162,101,.9)';c2.style.width='52px';c2.style.height='52px';});
+    el.addEventListener('pointerleave',()=>{c2.style.borderColor='rgba(232,162,101,.35)';c2.style.width='36px';c2.style.height='36px';});
+  });
+})();
+
+/* ================= scroll choreography ================= */
+(function(){
+  if(REDUCE) return;
+  /* depth parallax layers */
+  const layers=[];
+  document.querySelectorAll('[data-par]').forEach(el=>layers.push({el,sp:parseFloat(el.dataset.par),cur:0}));
+  /* cinematic scenes: text scrubbed by scroll, locked to the formation */
+  const scenes=[...document.querySelectorAll('.scene-inner'),document.querySelector('footer .wrap')]
+    .filter(Boolean).map(el=>({el,box:el.closest('.scene,footer')}));
+  const heroInner=document.querySelector('.hero-inner');
+  const cue=document.querySelector('.scroll-cue');
+  let heroCur=0;
+  (function loop(){
+    const vh=innerHeight;
+    for(const o of layers){
+      const r=o.el.getBoundingClientRect();
+      const base=(r.top+r.bottom)/2 - o.cur;
+      const target=(vh/2 - base)*o.sp;
+      o.cur += (target-o.cur)*0.09;
+      o.el.style.transform=`translate3d(0,${o.cur.toFixed(2)}px,0)`;
+    }
+    /* scene text: drifts against the scroll and dissolves at the edges,
+       so headline and formation assemble & part together */
+    for(const s of scenes){
+      const r=s.box.getBoundingClientRect();
+      const d=((r.top+r.bottom)/2 - vh/2)/vh;   /* -1..1 through the viewport */
+      const vis=Math.max(0, 1-Math.abs(d)*1.5);
+      s.el.style.opacity=vis.toFixed(3);
+      s.el.style.transform=`translate3d(0,${(d*vh*.24).toFixed(1)}px,0) scale(${(1-Math.abs(d)*.08).toFixed(3)})`;
+    }
+    /* hero text rises into the ring and dissolves as you scroll */
+    const p=Math.min(1, scrollY/(vh*0.85));
+    heroCur += (p-heroCur)*0.1;
+    heroInner.style.transform=`translate3d(0,${(-heroCur*vh*0.22).toFixed(1)}px,0) scale(${(1-heroCur*0.06).toFixed(3)})`;
+    heroInner.style.opacity=(1-heroCur*1.15).toFixed(3);
+    if(cue) cue.style.opacity=Math.max(0,1-heroCur*3);
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ================= magnetic buttons ================= */
+(function(){
+  if(REDUCE||matchMedia('(pointer:coarse)').matches) return;
+  document.querySelectorAll('.btn').forEach(b=>{
+    b.style.transition='transform .25s var(--ease), background .3s var(--ease), box-shadow .3s var(--ease)';
+    b.addEventListener('pointermove',e=>{
+      const r=b.getBoundingClientRect();
+      b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*0.25}px,${(e.clientY-r.top-r.height/2)*0.35}px)`;
+    });
+    b.addEventListener('pointerleave',()=>b.style.transform='');
+  });
+})();
+</script>
+</body>
+</html>
