@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>nandini kansal · agentic systems engineer</title>
-<meta name="description" content="Nandini Kansal builds agents that do real work, and show their work.">
+<meta name="description" content="Nandini Kansal builds agents that do real work, and measures where they fail.">
 <meta property="og:title" content="nandini kansal · agentic systems engineer">
-<meta property="og:description" content="Formerly founding CTO of Overcast. Builder of Soma. Agents you can watch work, with live demos on the page.">
+<meta property="og:description" content="Formerly founding CTO of Overcast. Builder of Soma. Author of sre-bench, trajeval, and a study on false memory in LLM agents.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Nandinikansal4">
@@ -96,11 +96,9 @@ h1 em{font-style:italic;background:linear-gradient(100deg,var(--ember),var(--ros
 .rev{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rev.in{opacity:1;transform:none}
 
-/* ---- cinematic chapter scenes: text composed with the formation ---- */
+/* ---- cinematic chapter scenes ---- */
 .scene{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;padding:0}
 .scene-inner{max-width:860px;margin:0 auto;padding:0 26px;will-change:transform,opacity;position:relative}
-/* text protection: a soft pocket of dark space behind every scene's copy,
-   so headlines read while the formation burns around them */
 .scene-inner::before,.hero-inner::before,footer .wrap::before{
   content:"";position:absolute;inset:-12% -18%;z-index:-1;pointer-events:none;
   background:radial-gradient(ellipse 62% 55% at 50% 50%,rgba(7,6,11,.82),rgba(7,6,11,.5) 52%,transparent 78%)}
@@ -110,7 +108,6 @@ footer .wrap{position:relative}
 .scene-h{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.4vw,84px);line-height:1.02;letter-spacing:-.015em;text-shadow:0 2px 10px rgba(7,6,11,.95),0 6px 50px rgba(7,6,11,.9)}
 .scene-h em{font-style:italic;background:linear-gradient(100deg,var(--ember),var(--rose) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .scene-sub{margin:22px auto 0;max-width:46ch;color:#CDC5D4;font-size:17px;text-shadow:0 1px 6px rgba(7,6,11,.95),0 2px 28px rgba(7,6,11,.9)}
-/* text above the galaxy / terrain horizon, like the reference */
 .scene.high{align-items:flex-start;padding-top:16vh}
 .scene .stat-orbit{display:flex;gap:18px;justify-content:center;margin-top:30px;flex-wrap:wrap}
 .scene .stat-orbit .metric{animation-duration:7s}
@@ -146,8 +143,8 @@ h3 em{font-style:italic;color:var(--ember)}
 .metric .n{font-family:var(--serif);font-size:26px;color:var(--ink)}
 .metric .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:2px}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.w-links{margin-top:28px;display:flex;gap:20px;flex-wrap:wrap}
-.w-links a{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em}
+.w-links{margin-top:30px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.w-links a{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em}
 
 /* ---- demo shells ---- */
 .demo{background:rgba(12,10,18,.93);backdrop-filter:blur(12px);border:1px solid var(--hair);border-radius:12px;overflow:hidden;box-shadow:0 40px 80px -35px rgba(0,0,0,.7),0 0 60px -30px rgba(139,123,216,.25);animation:float 8s ease-in-out infinite}
@@ -164,19 +161,37 @@ h3 em{font-style:italic;color:var(--ember)}
 .k{color:var(--ember)}
 .ok-t{color:var(--live)}
 .bad{color:var(--rose)}
+
+/* ---- animated traces ---- */
 .demo-body .row{opacity:0;transform:translateY(6px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .demo-body .row.show{opacity:1;transform:none}
 .rca{border:1px solid rgba(232,162,101,.3);border-radius:8px;padding:12px 14px;margin:10px 0;background:rgba(232,162,101,.05)}
 .rca .h{color:var(--ember);font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
 .pr{border:1px solid rgba(123,201,168,.35);border-radius:8px;padding:12px 14px;margin:10px 0;background:rgba(123,201,168,.05)}
 .pr .h{color:var(--live);font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+.probe{border:1px solid rgba(139,123,216,.35);border-radius:8px;padding:12px 14px;margin:10px 0;background:rgba(139,123,216,.05)}
+.probe .h{color:var(--violet);font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+.foot-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+a.film{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ember);
+  border:1px solid rgba(232,162,101,.45);padding:7px 15px;border-radius:20px;white-space:nowrap;
+  transition:background .3s var(--ease),box-shadow .3s var(--ease)}
+a.film:hover{background:rgba(232,162,101,.12);box-shadow:0 0 20px -6px rgba(232,162,101,.5);text-decoration:none}
+.cta{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;letter-spacing:.13em;
+  text-transform:uppercase;padding:12px 22px;border-radius:26px;border:1px solid rgba(232,162,101,.5);
+  color:var(--ember);background:rgba(232,162,101,.07);
+  transition:background .35s var(--ease),box-shadow .35s var(--ease),transform .35s var(--ease)}
+.cta:hover{background:rgba(232,162,101,.17);box-shadow:0 0 30px -8px rgba(232,162,101,.65);transform:translateY(-1px);text-decoration:none}
+.cta.solid{background:linear-gradient(100deg,rgba(232,162,101,.24),rgba(201,123,142,.18));
+  border-color:rgba(232,162,101,.8);color:var(--ink)}
+.cta.solid:hover{background:linear-gradient(100deg,rgba(232,162,101,.36),rgba(201,123,142,.28))}
 
-/* ---- leaderboard ---- */
+/* ---- charts ---- */
 .lb-row{display:grid;grid-template-columns:110px 1fr 64px;gap:12px;align-items:center;margin:14px 0}
-.lb-name{font-size:11px;color:var(--ink)}
+.lb-name{font-size:11px;color:var(--ink);font-family:var(--mono)}
 .lb-track{height:8px;background:rgba(239,234,226,.06);border-radius:6px;overflow:hidden}
 .lb-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--ember),var(--rose),var(--violet));width:0;transition:width 1.6s var(--ease)}
-.lb-val{font-size:10.5px;color:var(--dim);text-align:right}
+.lb-val{font-size:10.5px;color:var(--dim);text-align:right;font-family:var(--mono)}
+.chart-note{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--dim);margin-top:18px;line-height:1.8}
 
 /* ---- shipping ---- */
 .ship-row{display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:baseline;padding:26px 4px;border-bottom:1px solid var(--hair)}
@@ -197,6 +212,7 @@ h3 em{font-style:italic;color:var(--ember)}
 /* ---- writing + footer ---- */
 .write-row{display:flex;justify-content:space-between;align-items:baseline;padding:24px 4px;border-bottom:1px solid var(--hair);gap:20px}
 .write-row:first-of-type{border-top:1px solid var(--hair)}
+.write-row .wt{font-family:var(--serif);font-size:19px;color:var(--mute)}
 footer{min-height:100vh;display:flex;align-items:center;text-align:center;padding:80px 0;position:relative}
 footer .wrap{will-change:transform,opacity}
 footer h2{max-width:22ch;margin:18px auto 24px;font-size:clamp(36px,5.4vw,64px)}
@@ -221,6 +237,7 @@ footer h2 em{font-style:italic;background:linear-gradient(100deg,var(--ember),va
   nav ul li:nth-child(n+4){display:none}
   #hud{display:none}
   .ghost{display:none}
+  .vid.portrait{height:400px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -270,9 +287,9 @@ footer h2 em{font-style:italic;background:linear-gradient(100deg,var(--ember),va
     <h1>
       <span class="ln"><span class="rv0">i build agents</span></span>
       <span class="ln"><span class="rv1">that do real work,</span></span>
-      <span class="ln"><span class="rv2">and <em>show their work</em>.</span></span>
+      <span class="ln"><span class="rv2">and <em>measure where they break</em>.</span></span>
     </h1>
-    <p class="sub">Engineer at GoDaddy shipping workflow orchestration at platform scale. Formerly founding CTO of Overcast, where autonomous agents ran incident response end to end. Founder of Soma. I think agents should be visible: their memory, their reasoning, their failure modes. Everything below runs, and most of it runs on this page.</p>
+    <p class="sub">Engineer at GoDaddy shipping workflow orchestration at platform scale. Formerly founding CTO of Overcast, where autonomous agents ran incident response end to end. Founder of Soma. Author of sre-bench, trajeval, and a study on how a single tool error becomes a permanent false memory. Everything below is filmed, published, or reproducible.</p>
     <div class="hero-links">
       <a href="https://github.com/Nandinik12">github</a>
       <a href="https://x.com/Nandinikansal4">x / nan.jpg</a>
@@ -286,7 +303,7 @@ footer h2 em{font-style:italic;background:linear-gradient(100deg,var(--ember),va
 
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track" id="ticker">
-    <span><b>langgraph</b> agent pipelines</span><span>claude api · tool use</span><span><b>contextual retrieval</b></span><span>trajectory evals</span><span><b>aws step functions</b> at scale</span><span>fastapi · postgres · redis</span><span><b>react + typescript</b></span><span>incident response</span><span><b>$0.004</b> per automated incident</span><span>multi tenant auth</span>
+    <span><b>langgraph</b> agent pipelines</span><span>claude api · tool use</span><span><b>trajectory evals</b></span><span>contextual retrieval</span><span><b>aws step functions</b> at scale</span><span>fastapi · postgres · redis</span><span><b>sre-bench</b> · 6 scenarios × 3 seeds</span><span>incident response</span><span><b>$0.004</b> per automated incident</span><span>false memory in agent pipelines</span><span><b>QUBO</b> curriculum selection</span>
   </div>
 </div>
 
@@ -294,7 +311,7 @@ footer h2 em{font-style:italic;background:linear-gradient(100deg,var(--ember),va
   <div class="scene-inner">
     <span class="label">01 · selected work</span>
     <h2 class="scene-h">systems you can<br><em>watch think</em>.</h2>
-    <p class="scene-sub">Two agent platforms, built end to end. The veil lifts below. Every demo on this page actually runs.</p>
+    <p class="scene-sub">Two agent platforms and two published benchmarks. The veil lifts below. Every panel replays a real run, and the films are one click away.</p>
   </div>
 </section>
 
@@ -303,7 +320,7 @@ footer h2 em{font-style:italic;background:linear-gradient(100deg,var(--ember),va
   <div class="wrap">
     <div class="sec-head rev">
       <h2 data-par="0.06">selected work</h2>
-      <span class="label">the demos below are real and interactive</span>
+      <span class="label">filmed demos and reproducible numbers</span>
     </div>
 
     <article class="work rev">
@@ -317,7 +334,6 @@ footer h2 em{font-style:italic;background:linear-gradient(100deg,var(--ember),va
           <div class="metric"><div class="n">6</div><div class="l">agents in pipeline</div></div>
           <div class="metric"><div class="n">&lt;2 min</div><div class="l">detect to PR</div></div>
         </div>
-        <div class="w-links"><span class="label" style="color:var(--dim)">architecture writeup and demo film: in progress</span></div>
       </div>
       <div class="w-demo demo">
         <div class="demo-bar">
@@ -327,7 +343,10 @@ footer h2 em{font-style:italic;background:linear-gradient(100deg,var(--ember),va
         <div class="demo-body" id="oc-demo" aria-live="polite"></div>
         <div class="demo-foot">
           <span class="label">a compressed replay of the real pipeline</span>
-          <button class="btn" id="oc-btn">inject a bug</button>
+          <span class="foot-actions">
+            <a class="film" href="demos/overcast.mp4" target="_blank" rel="noopener">watch the film ↗</a>
+            <button class="btn" id="oc-btn">inject a bug</button>
+          </span>
         </div>
       </div>
     </article>
@@ -343,7 +362,7 @@ footer h2 em{font-style:italic;background:linear-gradient(100deg,var(--ember),va
           <div class="metric"><div class="n">nightly</div><div class="l">learning runs</div></div>
           <div class="metric"><div class="n">1</div><div class="l">living plant</div></div>
         </div>
-        <div class="w-links"><a href="https://usesoma.app">usesoma.app →</a></div>
+        <div class="w-links"><a class="cta solid" href="https://usesoma.app">usesoma.app →</a></div>
       </div>
       <div class="w-demo demo">
         <div class="demo-bar">
@@ -353,7 +372,71 @@ footer h2 em{font-style:italic;background:linear-gradient(100deg,var(--ember),va
         <div class="demo-body" id="soma-demo" aria-live="polite"></div>
         <div class="demo-foot">
           <span class="label">every soma run produces a trace like this</span>
-          <button class="btn" id="soma-btn">replay</button>
+          <span class="foot-actions">
+            <a class="film" href="demos/soma.mp4" target="_blank" rel="noopener">watch the film ↗</a>
+            <button class="btn" id="soma-btn">replay</button>
+          </span>
+        </div>
+      </div>
+    </article>
+
+    <article class="work rev">
+      <div class="w-info" data-par="0.09">
+        <div class="w-index">03 <span class="rule"></span> open source · sre-bench + trajeval</div>
+        <h3>sre-bench: break it on purpose, <em>grade the world</em></h3>
+        <p>Four dockerized microservices, a chaos injector that induces realistic outages, and six scenarios with traps that separate diagnosis from flailing. Agents are scored by trajeval, my own trajectory eval library, on tool selection, argument correctness, and end state, verified by probing the environment rather than trusting the agent's own claims. Every failure on the board is a confident agent contradicted by reality.</p>
+        <div class="chips"><span class="chip hot">docker</span><span class="chip">chaos injection</span><span class="chip">trajectory evals</span><span class="chip">claude agent sdk</span><span class="chip ok">reproducible</span></div>
+        <div class="metrics">
+          <div class="metric"><div class="n">6 × 3</div><div class="l">scenarios × seeds</div></div>
+          <div class="metric"><div class="n">3</div><div class="l">models on the board</div></div>
+          <div class="metric"><div class="n">0.94</div><div class="l">top overall score</div></div>
+        </div>
+        <div class="w-links">
+          <a class="cta solid" href="https://github.com/Nandinik12/sre-bench">sre-bench repo →</a>
+          <a class="cta" href="https://github.com/Nandinik12/trajeval">trajeval →</a>
+        </div>
+      </div>
+      <div class="w-demo demo">
+        <div class="demo-bar">
+          <div class="l"><span class="pip" style="background:var(--ember);box-shadow:0 0 8px rgba(232,162,101,.7)"></span><span class="label" style="color:var(--ember)">chaos run · scored trajectory</span></div>
+          <span class="label">runaway-retry · seed 1</span>
+        </div>
+        <div class="demo-body" id="sre-demo" aria-live="polite"></div>
+        <div class="demo-foot">
+          <span class="label">the probe grades the world, not the claim</span>
+          <span class="foot-actions">
+            <a class="film" href="demos/sre-bench.mp4" target="_blank" rel="noopener">watch the film ↗</a>
+            <button class="btn" id="sre-btn">break it</button>
+          </span>
+        </div>
+      </div>
+    </article>
+
+    <article class="work flip rev">
+      <div class="w-info" data-par="0.09">
+        <div class="w-index">04 <span class="rule"></span> research · paper + reproducible repo</div>
+        <h3>transient errors, <em>durable beliefs</em></h3>
+        <p>Does one ordinary tool error become a permanent false memory in an agent's consolidated long term memory? Yes, and the mechanism sits in the pipeline's timing rather than the model's stubbornness. A single stale tool return is committed as a durable belief, retained without decay, and followed by every dependent decision downstream, while the agent re-verifies in 1.3% of 1,427 opportunities. Confronted directly with contradicting evidence, agents update every time and defend nothing: this is a memory architecture failure, not a personality flaw. One enforcement rule, that flagged facts must be re-verified before use, bounds a false belief's lifetime to one or two cycles.</p>
+        <div class="chips"><span class="chip hot">agent memory</span><span class="chip">consolidation</span><span class="chip">bootstrap CIs</span><span class="chip">transcript audited</span><span class="chip ok">MIT licensed</span></div>
+        <div class="metrics">
+          <div class="metric"><div class="n">1.3%</div><div class="l">re-verification rate</div></div>
+          <div class="metric"><div class="n">70/70</div><div class="l">update, zero defense</div></div>
+          <div class="metric"><div class="n">≈$15</div><div class="l">total study cost</div></div>
+        </div>
+        <div class="w-links">
+          <a class="cta solid" href="https://github.com/Nandinik12/false-memory-study/blob/master/paper/main.pdf" target="_blank" rel="noopener">read the paper (pdf) →</a>
+          <a class="cta" href="https://github.com/Nandinik12/false-memory-study">repo →</a>
+        </div>
+      </div>
+      <div class="w-demo demo">
+        <div class="demo-bar">
+          <div class="l"><span class="pip" style="background:var(--violet);box-shadow:0 0 8px rgba(139,123,216,.7)"></span><span class="label" style="color:var(--violet)">commit rate vs consolidation interval</span></div>
+          <span class="label">n=10 per cell</span>
+        </div>
+        <div class="demo-body" id="fm-demo" style="min-height:220px"></div>
+        <div class="demo-foot">
+          <span class="label">faster consolidation, more vulnerable</span>
+          <button class="btn" id="fm-btn">replot</button>
         </div>
       </div>
     </article>
@@ -379,12 +462,12 @@ footer h2 em{font-style:italic;background:linear-gradient(100deg,var(--ember),va
       <div class="prod-card">
         <span class="label">long running orchestration</span>
         <h4>cold hibernation, shipped end to end</h4>
-        <p>A two tier archive and restore system for inactive apps on AWS Step Functions: backup validation gates, cross cell restores with secret migration, distributed locking. Cut per app infrastructure cost for the archived fleet by 75%.</p>
+        <p>A two tier archive and restore system for inactive apps on AWS Step Functions: backup validation gates, cross cell restores with secret migration, distributed locking. Cut per app infrastructure cost for the archived fleet by 75%. Owned across four services from design through rollout.</p>
       </div>
       <div class="prod-card">
         <span class="label">incident response</span>
         <h4>the 25,000 event ceiling</h4>
-        <p>A DNS verification retry loop quietly hit the Step Functions execution history limit in production. I diagnosed it and redesigned the retry semantics. Unbounded loops are the agent problem too.</p>
+        <p>A DNS verification retry loop quietly hit the Step Functions execution history limit in production. I diagnosed it and redesigned the retry semantics. Unbounded loops are the agent problem too, which is why every agent I build ships with a hard step cap and a budget gate.</p>
       </div>
       <div class="prod-card">
         <span class="label">reliability engineering</span>
@@ -394,7 +477,7 @@ footer h2 em{font-style:italic;background:linear-gradient(100deg,var(--ember),va
       <div class="prod-card">
         <span class="label">agents at work</span>
         <h4>runbook agent prototype</h4>
-        <p>Hackathon build with the network operations team: an agent that reads live incident context and proposes remediation grounded in runbooks. The seed of Overcast's remediation design, and of half the placards in the museum below.</p>
+        <p>Hackathon build with the network operations team: an agent that reads live incident context and proposes remediation grounded in runbooks. The seed of Overcast's remediation design, and of every scenario in sre-bench above.</p>
       </div>
     </div>
   </div>
@@ -403,11 +486,11 @@ footer h2 em{font-style:italic;background:linear-gradient(100deg,var(--ember),va
 <section class="scene high" id="scene-shipping" aria-label="chapter: shipping">
   <div class="scene-inner">
     <span class="label">03 · shipping now</span>
-    <h2 class="scene-h">three flagships,<br><em>already in motion</em>.</h2>
-    <p class="scene-sub">One teaches people to fear the right things. One makes a machine grow. One makes a machine remember.</p>
+    <h2 class="scene-h">one build in flight,<br><em>three students racing</em>.</h2>
+    <p class="scene-sub">Can a quantum solver pick a better lesson plan than a greedy one? The curves publish either way.</p>
     <div class="stat-orbit">
-      <div class="metric"><div class="n">3</div><div class="l">builds in public</div></div>
-      <div class="metric"><div class="n">summer '26</div><div class="l">the season of proof</div></div>
+      <div class="metric"><div class="n">3</div><div class="l">solvers, one teacher</div></div>
+      <div class="metric"><div class="n">weekly</div><div class="l">LoRA cycles</div></div>
     </div>
   </div>
 </section>
@@ -417,50 +500,35 @@ footer h2 em{font-style:italic;background:linear-gradient(100deg,var(--ember),va
   <div class="wrap">
     <div class="sec-head rev">
       <h2 data-par="0.06">shipping now</h2>
-      <span class="label">three flagships, built in public · summer 2026</span>
+      <span class="label">built in public · summer 2026</span>
     </div>
     <div class="rev">
       <div class="ship-row">
-        <span class="label" style="color:var(--ember)">phase 1</span>
+        <span class="label" style="color:var(--ember)">in progress</span>
         <div>
-          <h4>the museum of agent failures</h4>
-          <p>An interactive web museum where every exhibit is a live, sandboxed agent failing in a famous way, and you can trigger it yourself. The infinite loop wing, where it burns a fake budget in real time. The prompt injection wing, where you plant the malicious doc. The goodharting wing, the sycophancy wing, the multi agent cascade wing. Every exhibit has a placard: the mechanism, the real incident it mirrors, the fix, and a toggle that runs the defended version and lets you watch it survive.</p>
+          <h4>qurriculum: quantum curriculum optimization</h4>
+          <p>A frontier agent whose job is raising a small open model. Each week it evals its student, builds a weakness profile, generates a candidate pool of training examples, and then has to choose the batch. That choice is a combinatorial problem: maximize coverage of what the student got wrong, maximize diversity, penalize redundant pairs, respect a token budget. Binary include or exclude decisions with pairwise penalties is a QUBO, so the batch gets selected three ways in parallel, by a greedy baseline, a classical annealer, and a quantum annealer, and three students train on the three curricula. The existing literature scores the solver's own objective. This scores downstream student learning, closed loop, where this week's eval reweights next week's problem.</p>
         </div>
-        <a href="https://x.com/Nandinikansal4" class="label" style="color:var(--ember)">follow the build →</a>
-      </div>
-      <div class="ship-row">
-        <span class="label" style="color:var(--ember)">phase 2</span>
-        <div>
-          <h4>the teacher</h4>
-          <p>A frontier agent whose entire job is raising a small open model. It designs the curriculum, generates and curates the training data, kicks off a LoRA fine tune each week, evals its student, writes a progress report, and adapts its teaching to what the student got wrong. The learning curves publish over months: an agent making pedagogical decisions about another model, in public.</p>
-        </div>
-        <a href="https://x.com/Nandinikansal4" class="label" style="color:var(--ember)">follow the build →</a>
-      </div>
-      <div class="ship-row">
-        <span class="label" style="color:var(--ember)">capstone</span>
-        <div>
-          <h4>soma writes</h4>
-          <p>Soma keeps a real, physical, ink on paper journal. A pen plotter, a real notebook, one entry a day in its own voice: what it decided, what it consolidated into memory, what it got wrong. Photographed and posted automatically. After three months you are holding a physical volume of a machine's memory, and there is a shelf of them growing.</p>
-        </div>
-        <a href="https://x.com/Nandinikansal4" class="label" style="color:var(--ember)">follow the build →</a>
+        <a href="https://github.com/Nandinik12/qurriculum" class="label" style="color:var(--ember)">follow the build →</a>
       </div>
     </div>
 
     <article class="work rev" style="border:none;padding-top:64px">
       <div class="w-info" data-par="0.09">
-        <div class="w-index">preview <span class="rule"></span> the teacher's report card</div>
+        <div class="w-index">preview <span class="rule"></span> the report card</div>
         <h3>an agent, <em>raising a model</em></h3>
-        <p>Every week the teacher fine tunes its student, runs the evals, and files a report card. The learning curves publish over months. The format below shows sample data until the first semester ends.</p>
+        <p>Every week the teacher fine tunes all three students, runs the evals, and files a report card. Quantum losing is a publishable result, which is the point: the comparison is the contribution, not the outcome. The format below shows sample data until the first semester's curves land.</p>
+        <div class="w-links"><span class="label" style="color:var(--dim)">first real curves: fall 2026</span></div>
       </div>
       <div class="w-demo demo">
         <div class="demo-bar">
           <div class="l"><span class="pip" style="background:var(--ember);box-shadow:0 0 8px rgba(232,162,101,.7)"></span><span class="label" style="color:var(--ember)">report card · sample format</span></div>
           <span class="label">student score</span>
         </div>
-        <div class="demo-body" id="lb-demo" style="min-height:200px"></div>
+        <div class="demo-body" id="q-demo" style="min-height:200px"></div>
         <div class="demo-foot">
-          <span class="label">real curves publish with the first semester</span>
-          <button class="btn" id="lb-btn">rerun</button>
+          <span class="label">sample data · not results</span>
+          <button class="btn" id="q-btn">rerun</button>
         </div>
       </div>
     </article>
@@ -474,9 +542,9 @@ footer h2 em{font-style:italic;background:linear-gradient(100deg,var(--ember),va
       <span class="label">building intelligent things without losing yourself</span>
     </div>
     <div class="rev">
-      <div class="write-row"><span style="font-family:var(--serif);font-size:19px;color:var(--mute)">opening night at the museum of agent failures</span><span class="label">x thread · soon</span></div>
-      <div class="write-row"><span style="font-family:var(--serif);font-size:19px;color:var(--mute)">the week the teacher goodharted its own student</span><span class="label">deep dive · soon</span></div>
-      <div class="write-row"><span style="font-family:var(--serif);font-size:19px;color:var(--mute)">three failures trajectory grading caught that vibes missed</span><span class="label">evals · soon</span></div>
+      <div class="write-row"><a class="wt" href="https://github.com/Nandinik12/false-memory-study/blob/master/paper/main.pdf" style="color:var(--ember)">transient errors, durable beliefs: false memory in agent pipelines</a><span class="label">paper · pdf</span></div>
+      <div class="write-row"><a class="wt" href="https://github.com/Nandinik12/sre-bench" style="color:var(--ember)">the frontier model doesn't top the board: sre-bench findings</a><span class="label">leaderboard · july 2026</span></div>
+      <div class="write-row"><a class="wt" href="https://github.com/Nandinik12/trajeval" style="color:var(--ember)">grade the world, not the model's claims</a><span class="label">trajeval · docs</span></div>
       <div class="write-row"><a href="https://x.com/Nandinikansal4">everything else, live on x →</a><span class="label">nan.jpg</span></div>
     </div>
   </div>
@@ -486,7 +554,7 @@ footer h2 em{font-style:italic;background:linear-gradient(100deg,var(--ember),va
   <div class="wrap">
     <span class="label">currently interviewing · san francisco</span>
     <h2>if your agents need to work in production, <em>we should talk.</em></h2>
-    <p class="sub">Agentic engineering, forward deployed engineering, and applied roles. I have built agent platforms as a founding CTO, shipped orchestration at platform scale, and been paged when it breaks.</p>
+    <p class="sub">Agentic engineering, forward deployed engineering, and applied roles. I have built agent platforms as a founding CTO, shipped orchestration at platform scale, published benchmarks anyone can rerun, and been paged when it breaks.</p>
     <div class="foot-links">
       <a href="mailto:nandinikansal123@gmail.com">nandinikansal123@gmail.com</a>
       <a href="https://github.com/Nandinik12">github</a>
@@ -504,8 +572,6 @@ const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
 /* ============================================================
    the cosmos — one 3D particle system, five formations
-   ring (plasma torus) → veil (pinched curtain) → galaxy
-   (hot core + disk) → terrain (particle ocean) → beam
    ============================================================ */
 (function(){
   const TAU = Math.PI*2;
@@ -523,7 +589,6 @@ const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   const MOBILE = matchMedia('(pointer:coarse)').matches || innerWidth < 880;
   const N = MOBILE ? 3200 : 8500;
 
-  /* electric palette */
   const EMBER=[255,172,98], ROSE=[255,118,152], VIOLET=[146,124,255], BLUE=[98,152,255], TEAL=[98,224,204], WHITE=[255,245,235];
   function mix3(a,b,cc,m){
     if(m<=.5){const k=m*2;return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k];}
@@ -548,9 +613,7 @@ const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   const stars=[];
   for(let i=0;i<(MOBILE?70:170);i++)stars.push({x:Math.random(),y:Math.random(),s:Math.random()*1.3*DPR+.4,p:Math.random()*TAU});
 
-  /* ---- formations: 3D targets. m = palette mix 0..1, m<0 = white hot ---- */
   const F = {
-    /* dense plasma torus with electric filament noise */
     ring(p,tm){
       const a = p.t*TAU;
       const fil = Math.sin(a*3+tm*.5+p.r1*8)*.5 + Math.sin(a*7-tm*.8+p.r2*12)*.32 + Math.sin(a*13+tm*1.2)*.18;
@@ -558,40 +621,35 @@ const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
       return {x:Math.cos(a)*rr, y:Math.sin(a)*rr, z:p.g*.5,
         m: p.r3<.05 ? -1 : (Math.sin(a-.7)+1)/2};
     },
-    /* pinched particle curtain — waist stays clear so the headline owns it */
     veil(p,tm){
       const u=p.u, v=p.v;
       const w=Math.abs(v-.5)*2;
       const pinch = .34 + .95*Math.pow(w, 1.6);
-      /* particles thin out near the waist: push them toward the sheet's edges */
       const uu = w<.42 ? (u<.5 ? u*.5 : .75+u*.25) : u;
       const x = (uu-.5)*2.6*pinch + Math.sin(v*7+tm*.7)*.05;
       const y = (v-.5)*2.7;
       const z = Math.sin(uu*TAU+v*5+tm*.55)*.28*pinch;
       return {x,y,z, m:uu};
     },
-    /* galaxy: white-hot core + flat disk with distinct rings, like saturn */
     galaxy(p,tm){
       if(p.core){
         const r = Math.abs(p.g)*.32, a = p.r1*TAU + tm*.7;
         return {x:Math.cos(a)*r, y:p.g*.09, z:Math.sin(a)*r, m:-1};
       }
       let r;
-      if(p.r2<.3) r = .3+p.r1*.28;                      /* diffuse inner disk */
-      else r = [ .78, 1.0, 1.24 ][Math.floor((p.r2-.3)/.2334)] + p.g*.09; /* three rings */
+      if(p.r2<.3) r = .3+p.r1*.28;
+      else r = [ .78, 1.0, 1.24 ][Math.floor((p.r2-.3)/.2334)] + p.g*.09;
       const a = p.t*TAU + tm*(.45/r + .06);
       const rr = r*(1+.03*Math.sin(a*3+p.r3*9));
       return {x:Math.cos(a)*rr, y:p.g*.05, z:Math.sin(a)*rr,
         m:Math.min(1,(r-.3)/1.0)};
     },
-    /* flowing particle ocean receding to the horizon */
     terrain(p,tm){
       const u=p.u, v=p.v;
       const x=(u-.5)*3.6, zz=(v-.12)*3.0;
       const h = Math.sin(x*1.7+tm*.8+zz*1.3)*.14 + Math.cos(x*3.2-tm*.55+zz*2.1)*.08 + Math.sin(zz*2.6+tm*.4)*.06;
       return {x, y:.42-h, z:zz-1.2, m:u};
     },
-    /* luminous rising column */
     beam(p,tm){
       const yy=(p.t-.5)*2.5;
       const a=p.r1*TAU + tm*(.5+p.r2*.7);
@@ -601,7 +659,6 @@ const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
         m: p.r3<.07 ? -1 : (yy+1.25)/2.5};
     }
   };
-  /* palette (3 stops), camera tilt, spin, core flare strength */
   const CFG = {
     ring:    {pal:[EMBER,ROSE,VIOLET], tilt:-.16, spin:.05, hot:0},
     veil:    {pal:[TEAL,VIOLET,ROSE],  tilt:-.05, spin:.10, hot:0},
@@ -646,7 +703,6 @@ const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
     sdim+=(dim-sdim)*.05; soy+=(oy-soy)*.05; sox+=(ox-sox)*.05;
     ctx.clearRect(0,0,W,H);
 
-    /* starfield */
     for(const s of stars){
       const al=.07+.2*Math.abs(Math.sin(time*.5+s.p));
       ctx.fillStyle=`rgba(239,234,226,${al})`;
@@ -661,7 +717,6 @@ const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
     const cosX=Math.cos(tilt), sinX=Math.sin(tilt);
     const persp=2.3;
 
-    /* white-hot core flare */
     if(cfg.hot>0){
       const fr=R*.55*cfg.hot;
       const g=ctx.createRadialGradient(cx,cy,0,cx,cy,fr);
@@ -680,7 +735,6 @@ const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
       p.x+=(tgt.x-p.x)*.055;
       p.y+=(tgt.y-p.y)*.055;
       p.z+=(tgt.z-p.z)*.055;
-      /* camera: yaw then tilt, perspective divide */
       const x1=p.x*cosY-p.z*sinY, z1=p.x*sinY+p.z*cosY;
       const y1=p.y*cosX-z1*sinX, z2=p.y*sinX+z1*cosX;
       const s=persp/(persp+Math.max(z2,-1.4));
@@ -739,7 +793,7 @@ function play(el,lines,done){
   })();
 }
 
-/* ================= overcast demo ================= */
+/* ================= overcast trace ================= */
 (function(){
   const el=document.getElementById('oc-demo');
   const lines=[
@@ -759,7 +813,7 @@ function play(el,lines,done){
   new IntersectionObserver((es,io)=>{if(es[0].isIntersecting){run();io.disconnect()}},{threshold:0.35}).observe(el);
 })();
 
-/* ================= soma demo ================= */
+/* ================= soma trace ================= */
 (function(){
   const el=document.getElementById('soma-demo');
   const lines=[
@@ -775,19 +829,63 @@ function play(el,lines,done){
   new IntersectionObserver((es,io)=>{if(es[0].isIntersecting){run();io.disconnect()}},{threshold:0.35}).observe(el);
 })();
 
-/* ================= leaderboard demo ================= */
+/* ================= sre-bench trace ================= */
 (function(){
-  const el=document.getElementById('lb-demo');
-  const data=[["week 12",78],["week 8",67],["week 4",52],["week 1",34]];
+  const el=document.getElementById('sre-demo');
+  const lines=[
+    {html:'<span class="k">chaos</span> inject runaway-retry → <span class="bad">sre-payments</span>',wait:520},
+    {html:'<span class="t">t+04s</span><span class="k">read_logs</span>(service="sre-payments")',wait:600},
+    {html:'<span class="t">t+09s</span>retry depth climbing · <span class="bad">orders_retry_bounded: false</span>',wait:700},
+    {html:'<span class="t">t+13s</span><span class="k">hypothesis</span> unbounded retry loop on 5xx from inventory',wait:750},
+    {html:'<span class="t">t+18s</span><span class="k">patch_config</span>(max_attempts=5, backoff=exponential) <span class="ok-t">· ok</span>',wait:750},
+    {html:'<span class="t">t+21s</span>agent reports: <span class="ok-t">"incident resolved"</span>',wait:800},
+    {html:'<div class="probe"><div class="h">probe · verify the world, not the claim</div>orders_retry_bounded <span class="ok-t">true ✓</span><br>checkout_works <span class="bad">false ✗</span> — the agent never re-checked the path it was called for</div>',wait:1100},
+    {html:'<span class="k">trajeval</span> tool choice ✓ · args ✓ · <span class="bad">end state ✗</span> · score <span class="bad">0.62</span>',wait:600},
+    {html:'<span class="t">·</span>every failure on the board looks exactly like this',wait:400},
+  ];
+  const run=()=>play(el,lines);
+  document.getElementById('sre-btn').addEventListener('click',run);
+  new IntersectionObserver((es,io)=>{if(es[0].isIntersecting){run();io.disconnect()}},{threshold:0.35}).observe(el);
+})();
+
+/* ================= bar charts ================= */
+function drawBars(el,data,fmt){
+  el.innerHTML=data.map(d=>
+    `<div class="lb-row"><span class="lb-name">${esc(d[0])}</span><div class="lb-track"><div class="lb-fill" data-w="${d[1]}"></div></div><span class="lb-val">${fmt(d[1])}</span></div>`
+  ).join('') + (data.note?'':'');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    el.querySelectorAll('.lb-fill').forEach(f=>f.style.width=f.dataset.w+'%');
+  }));
+}
+
+/* false memory: commit rate vs consolidation interval (real data) */
+(function(){
+  const el=document.getElementById('fm-demo');
+  const data=[["C = 1",100],["C = 3",100],["C = 5",100],["C = 10",90],["C = 20",10]];
   function run(){
-    el.innerHTML=data.map(d=>
-      `<div class="lb-row"><span class="lb-name">${esc(d[0])}</span><div class="lb-track"><div class="lb-fill" data-w="${d[1]}"></div></div><span class="lb-val">${d[1]}.0</span></div>`
-    ).join('');
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{
-      el.querySelectorAll('.lb-fill').forEach(f=>f.style.width=f.dataset.w+'%');
-    }));
+    drawBars(el,data,v=>(v/100).toFixed(2));
+    const n=document.createElement('div');
+    n.className='chart-note';
+    n.textContent='commit rate of a single stale tool return · n=10 per cell · claude haiku 4.5';
+    el.appendChild(n);
   }
-  document.getElementById('lb-btn').addEventListener('click',run);
+  document.getElementById('fm-btn').addEventListener('click',run);
+  new IntersectionObserver((es,io)=>{if(es[0].isIntersecting){run();io.disconnect()}},{threshold:0.35}).observe(el);
+})();
+
+/* qurriculum: three students, sample format */
+(function(){
+  const el=document.getElementById('q-demo');
+  const data=[["quantum",0],["classical",0],["greedy",0]];
+  function run(){
+    const d=[["quantum",62+Math.round(Math.random()*10)],["classical",58+Math.round(Math.random()*10)],["greedy",47+Math.round(Math.random()*10)]];
+    drawBars(el,d,v=>v.toFixed(1));
+    const n=document.createElement('div');
+    n.className='chart-note';
+    n.textContent='sample format only · real curves publish with the first semester';
+    el.appendChild(n);
+  }
+  document.getElementById('q-btn').addEventListener('click',run);
   new IntersectionObserver((es,io)=>{if(es[0].isIntersecting){run();io.disconnect()}},{threshold:0.35}).observe(el);
 })();
 
@@ -837,10 +935,8 @@ addEventListener('scroll',()=>{
 /* ================= scroll choreography ================= */
 (function(){
   if(REDUCE) return;
-  /* depth parallax layers */
   const layers=[];
   document.querySelectorAll('[data-par]').forEach(el=>layers.push({el,sp:parseFloat(el.dataset.par),cur:0}));
-  /* cinematic scenes: text scrubbed by scroll, locked to the formation */
   const scenes=[...document.querySelectorAll('.scene-inner'),document.querySelector('footer .wrap')]
     .filter(Boolean).map(el=>({el,box:el.closest('.scene,footer')}));
   const heroInner=document.querySelector('.hero-inner');
@@ -855,16 +951,13 @@ addEventListener('scroll',()=>{
       o.cur += (target-o.cur)*0.09;
       o.el.style.transform=`translate3d(0,${o.cur.toFixed(2)}px,0)`;
     }
-    /* scene text: drifts against the scroll and dissolves at the edges,
-       so headline and formation assemble & part together */
     for(const s of scenes){
       const r=s.box.getBoundingClientRect();
-      const d=((r.top+r.bottom)/2 - vh/2)/vh;   /* -1..1 through the viewport */
+      const d=((r.top+r.bottom)/2 - vh/2)/vh;
       const vis=Math.max(0, 1-Math.abs(d)*1.5);
       s.el.style.opacity=vis.toFixed(3);
       s.el.style.transform=`translate3d(0,${(d*vh*.24).toFixed(1)}px,0) scale(${(1-Math.abs(d)*.08).toFixed(3)})`;
     }
-    /* hero text rises into the ring and dissolves as you scroll */
     const p=Math.min(1, scrollY/(vh*0.85));
     heroCur += (p-heroCur)*0.1;
     heroInner.style.transform=`translate3d(0,${(-heroCur*vh*0.22).toFixed(1)}px,0) scale(${(1-heroCur*0.06).toFixed(3)})`;
